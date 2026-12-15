@@ -1,4 +1,4 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.hoards.game'; compileSdk 35
- defaultConfig { applicationId 'com.hoards.game'; minSdk 24; targetSdk 35; versionCode 16; versionName '16.0' }
+ defaultConfig { applicationId 'com.hoards.game'; minSdk 24; targetSdk 35; versionCode (1000 + (System.getenv('GITHUB_RUN_NUMBER') ?: '0').toInteger()*100 + (System.getenv('GITHUB_RUN_ATTEMPT') ?: '1').toInteger()); versionName ('16.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')) }
 }
