@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -34,3 +34,9 @@ jobs:
         with:
           name: HOARDS-Android
           path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish Android test release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk HOARDS.apk
+          gh release create "android-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" HOARDS.apk --target "$GITHUB_SHA" --title "HOARD$ Android test ${GITHUB_RUN_NUMBER}" --notes "Debug-signed Wi-Fi multiplayer test build. Not production tested." --prerelease
